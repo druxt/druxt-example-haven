@@ -45,7 +45,7 @@ test.beforeAll('the site is up', async ({ request }) => {
   test.setTimeout(300000)
   await expect
     .poll(async () => (await request.get('/')).text(), { timeout: 290000 })
-    .toContain('window.__NUXT__')
+    .toMatch(/<title[^>]*>Home \| Haven/)
 })
 
 test.describe('smoke', () => {
