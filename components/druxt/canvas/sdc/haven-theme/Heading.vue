@@ -17,9 +17,11 @@
   <component
     :is="`h${level}`"
     class="text-balance font-bold tracking-tight"
-    :class="[size, color, align === 'center' ? 'text-center' : align === 'right' ? 'text-right' : '']"
+    :class="[size, color, side]"
   >
-    {{ headingText }}
+    <HavenLink :url="url">
+      {{ headingText }}
+    </HavenLink>
   </component>
 </template>
 
@@ -57,6 +59,9 @@ const COLORS = {
   'text-default': 'text-base-content',
 }
 
+// The side is always said, since a billboard centres the text inside it.
+const ALIGN = { left: 'text-left', center: 'text-center', right: 'text-right' }
+
 export default {
   mixins: [DruxtCanvasComponentMixin],
   props: {
@@ -65,9 +70,11 @@ export default {
     level: { type: [Number, String], default: 2 },
     textColor: { type: String, default: 'default' },
     textSize: { type: String, default: 'default' },
+    url: { type: String, default: '' },
   },
   computed: {
     color: ({ textColor }) => COLORS[textColor] || COLORS.default,
+    side: ({ align }) => ALIGN[align] || ALIGN.left,
     size: ({ level, textSize }) => SIZES[textSize] || LEVELS[level] || LEVELS[2],
   },
 }

@@ -2,7 +2,9 @@
      caption when it has one. -->
 <template>
   <figure class="flex w-full flex-col gap-2">
-    <HavenMedia v-if="media.src" :media="media" class="h-auto w-full object-cover" :class="[shape, corners]" />
+    <HavenLink v-if="media.src" :url="url">
+      <HavenMedia :media="media" class="h-auto w-full object-cover" :class="[shape, corners]" />
+    </HavenLink>
     <figcaption v-if="caption" class="text-sm text-base-content/70">{{ caption }}</figcaption>
   </figure>
 </template>
@@ -17,6 +19,7 @@ export default {
     caption: { type: String, default: '' },
     media: { type: Object, default: () => ({}) },
     radius: { type: String, default: 'small' },
+    url: { type: String, default: '' },
     size: { type: String, default: '4:3' },
   },
   computed: {

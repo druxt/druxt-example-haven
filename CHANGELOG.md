@@ -34,5 +34,5 @@ Changes to this example are recorded here. The format is
   pictures and visible text.
 - A guide with four things to try, in `DEMO.md` and on the card in the site.
 - A licence for each part: the Canvas wrappers for Haven's components and
-  `utils/haven.js` are GPL-2.0-or-later, as the theme they follow is, and the
-  rest is MIT.
+  `utils/haven.js` are GPL-2.0-or-later, as the theme they follow is. So are
+  the screenshots, which show the template's photos. The rest is MIT.

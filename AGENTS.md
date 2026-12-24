@@ -35,9 +35,10 @@ browser.
   renders.
 - **The wrappers for Haven's components are GPL-2.0-or-later**, with the
   tables in `utils/haven.js`, because they follow the theme's definitions of
-  its options. Everything else is MIT. Never copy a theme's template markup or
-  CSS into this repository, and keep what is not the theme's out of those
-  files.
+  its options. So are the screenshots, `docs/poster.webp` and
+  `docs/poster-wide.webp`, which show the template's photos. Everything else is
+  MIT. Never copy a theme's template markup or CSS into this repository, and
+  keep what is not the theme's out of those files.
 - **The smoke spec finds things as a reader does**: by heading, link name,
   picture and visible text. No class selectors and no framework globals such as
   `window.$nuxt`, so the same spec can pass on a later Nuxt.

@@ -46,7 +46,7 @@ export const ICON_SIZE = {
 
 /** The columns of a section or a grid, from the width of a tablet up. */
 export const COLUMNS = {
-  '1 column': 'grid-cols-1',
+  '1 column': 'md:grid-cols-1',
   '2 columns': 'md:grid-cols-2',
   '3 columns': 'md:grid-cols-3',
   '4 columns': 'sm:grid-cols-2 lg:grid-cols-4',

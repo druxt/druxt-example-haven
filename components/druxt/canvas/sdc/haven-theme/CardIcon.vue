@@ -15,20 +15,20 @@
   tailwind.config.js.
 -->
 <template>
-  <component
-    :is="tag"
-    v-bind="link"
-    class="card h-full no-underline"
+  <article
+    class="card relative h-full"
     :class="[surface, corners, shape, url ? 'transition-shadow hover:shadow-xl' : '']"
   >
     <div class="card-body" :class="[color, align]">
       <span class="inline-flex" :class="[side, mark]">
         <HavenIcon :name="icon" :class="size" />
       </span>
-      <h3 class="card-title">{{ text }}</h3>
-      <div v-if="description" class="rich-text" v-html="description" />
+      <component :is="tag" v-bind="link" :class="url ? COVER : ''">
+        <h3 class="card-title">{{ text }}</h3>
+      </component>
+      <div v-if="description" class="rich-text [&_a]:relative [&_a]:z-10" v-html="description" />
     </div>
-  </component>
+  </article>
 </template>
 
 <script>
@@ -43,6 +43,11 @@ const COLORS = {
   inverted: 'text-base-100',
 }
 const SHAPE = { square: 'aspect-square', '4:3': 'aspect-[4/3]', '16:9': 'aspect-video' }
+
+// The title is the link, and its ::after covers the card, so all of the card
+// can be clicked. The description's own links sit above that cover: a link
+// around the whole card could not hold them.
+const COVER = "no-underline after:absolute after:inset-0 after:content-['']"
 
 export default {
   mixins: [DruxtCanvasComponentMixin],
@@ -60,12 +65,13 @@ export default {
     tileSize: { type: String, default: '' },
     url: { type: String, default: '' },
   },
+  data: () => ({ COVER }),
   computed: {
     // daisyUI's `card-title` is a flex row, which text alignment does not move.
     align: ({ textAlign }) =>
       ({
-        center: 'text-center [&>.card-title]:justify-center',
-        right: 'text-right [&>.card-title]:justify-end',
+        center: 'text-center [&_.card-title]:justify-center',
+        right: 'text-right [&_.card-title]:justify-end',
       }[textAlign] || ''),
     color: ({ textColor }) => COLORS[textColor],
     corners: ({ borderRadius }) => RADIUS[borderRadius],
@@ -81,8 +87,8 @@ export default {
       backgroundColor === 'muted' && textColor === 'inverted'
         ? 'glass'
         : SURFACE[backgroundColor] || 'border border-base-300 bg-base-100',
-    // A card with an address is one link, to a page of this site or elsewhere.
-    tag: ({ url }) => (!url ? 'article' : internal(url) ? 'NuxtLink' : 'a'),
+    // The title's link, to a page of this site or elsewhere.
+    tag: ({ url }) => (!url ? 'div' : internal(url) ? 'NuxtLink' : 'a'),
   },
 }
 </script>

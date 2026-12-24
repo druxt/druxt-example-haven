@@ -112,7 +112,7 @@ The site is read-only. The mock's control routes, for signing in and resetting w
 | `tailwind.config.js`      | Tailwind's settings, daisyUI and the themes.                                                                                                                                      |
 | `assets/css/tailwind.css` | Tailwind's layers, and the looks of the HTML that Drupal sends.                                                                                                                   |
 | `components/druxt/`       | The wrappers: for each Canvas component, for a node, for the two views, and one that gives a Druxt menu its list.                                                                 |
-| `components/haven/`       | Three parts the wrappers share: an icon, a picture that shows its alternative text when the file is missing, and a body an editor wrote.                                          |
+| `components/haven/`       | Four parts the wrappers share: an icon, a link, a picture that shows its alternative text when the file is missing, and a body an editor wrote.                                   |
 | `layouts/`                | The header with the main menu, the footer and the "Page not found" page.                                                                                                          |
 | `utils/`                  | The class names for Haven's options, what the node wrappers share, and the icons.                                                                                                 |
 | `DEMO.md` and `demo/`     | The guide for a first visit. `demo/` is demo mode, a small Nuxt module that adds the "Try this demo" card, with its steps in `demo/steps.json`. Set `demo: false` to turn it off. |
