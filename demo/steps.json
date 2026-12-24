@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Change every heading at once",
+    "body": "Drupal builds this page in Canvas, from components. Each heading is one of them, and one Vue file here draws them all. Open the file, swap the line marked - for the line marked +, and save. The headings of the page's sections change as you save, with no reload.",
+    "file": "components/druxt/canvas/sdc/haven-theme/Heading.vue",
+    "find": "{{ headingText }}",
+    "change": "Druxt: {{ headingText }}",
+    "to": "/",
+    "go": "Go to the front page"
+  },
+  {
+    "title": "Restyle the cards with daisyUI",
+    "body": "Each card is daisyUI's card component: the classes card, card-body and card-title. The rest are Tailwind's utilities, and Tailwind writes the CSS for a class the first time it reads the name in a file. Swap the line marked - for the line marked + and save: the title of every icon card on the front page slants and takes a yellow underline.",
+    "file": "components/druxt/canvas/sdc/haven-theme/CardIcon.vue",
+    "find": "<h3 class=\"card-title\">{{ text }}</h3>",
+    "change": "<h3 class=\"card-title italic underline decoration-accent\">{{ text }}</h3>",
+    "to": "/",
+    "go": "Go to the front page"
+  },
+  {
+    "title": "Switch the daisyUI theme",
+    "body": "daisyUI gives every button, badge, card and section its colours from a theme. The site has two: its own, haven, and autumn, one of daisyUI's. Swap the line marked - for the line marked + and save: every colour on the page changes at once.",
+    "file": "layouts/default.vue",
+    "find": "data-theme=\"haven\"",
+    "change": "data-theme=\"autumn\"",
+    "to": "/about",
+    "go": "Go to the About page"
+  },
+  {
+    "title": "Change the frame around every page",
+    "body": "The header, with Drupal's main menu, and the footer, with three more of Drupal's menus, are the site's layout. Swap the line marked - for the line marked + and save: the footer of every page changes.",
+    "file": "layouts/default.vue",
+    "find": "<p><strong>Haven</strong>, a Drupal CMS site rendered by Druxt.</p>",
+    "change": "<p><strong>Haven</strong>, a Drupal CMS site I have changed.</p>",
+    "to": "/projects",
+    "go": "Go to the projects"
+  }
+]

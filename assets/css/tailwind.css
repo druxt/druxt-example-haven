@@ -1,0 +1,53 @@
+/* Tailwind's reset, then daisyUI's components, then the utilities Tailwind
+   found in the site's files. tailwind.config.js has the theme. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The width of the page's content, and its gutters. */
+.page-width {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+
+/* Text an editor wrote in Drupal, which arrives as HTML: paragraphs,
+   headings, lists, links and emphasis. The reset takes their looks away, and
+   this gives them back. */
+.rich-text a {
+  @apply underline underline-offset-2;
+}
+.rich-text ul {
+  @apply list-disc pl-6;
+}
+.rich-text ol {
+  @apply list-decimal pl-6;
+}
+.rich-text li {
+  @apply mt-1;
+}
+.rich-text h2 {
+  @apply mt-8 text-2xl font-semibold first:mt-0;
+}
+.rich-text h3 {
+  @apply mt-6 text-xl font-semibold first:mt-0;
+}
+.rich-text * + p,
+.rich-text * + ul,
+.rich-text * + ol {
+  @apply mt-4;
+}
+
+.rich-text img {
+  @apply h-auto max-w-full rounded-box;
+}
+
+/* Classes Drupal writes in the HTML it sends: a centred paragraph, a picture
+   placed in the middle of a body, and a label for screen readers alone. */
+.text-align-center {
+  @apply text-center;
+}
+.align-center {
+  @apply mx-auto my-6 w-fit;
+}
+.visually-hidden {
+  @apply sr-only;
+}
