@@ -33,7 +33,7 @@
 
 <script>
 import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
-import { ICON_SIZE, RADIUS, SURFACE, internal } from '~/utils/haven'
+import { ICON_SIZE, RADIUS, SURFACE, internal, linkable } from '~/utils/haven'
 
 const SIDE = { left: 'self-start', center: 'self-center', right: 'self-end' }
 const COLORS = {
@@ -88,7 +88,7 @@ export default {
         ? 'glass'
         : SURFACE[backgroundColor] || 'border border-base-300 bg-base-100',
     // The title's link, to a page of this site or elsewhere.
-    tag: ({ url }) => (!url ? 'div' : internal(url) ? 'NuxtLink' : 'a'),
+    tag: ({ url }) => (!linkable(url) ? 'div' : internal(url) ? 'NuxtLink' : 'a'),
   },
 }
 </script>

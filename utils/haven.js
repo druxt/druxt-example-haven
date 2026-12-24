@@ -112,6 +112,20 @@ export const source = (media) => String((media || {}).src || '').split('?')[0]
  */
 export const internal = (href) => /^\/(?!\/)/.test(String(href || ''))
 
+/**
+ * Whether an address can be a link: a path, a fragment, or a web, mail or
+ * phone address. A browser runs a `javascript:` address, and skips the spaces
+ * and control characters in one.
+ *
+ * @param {string} href - The address.
+ * @returns {boolean} False for nothing and for any other scheme.
+ */
+export const linkable = (href) => {
+  const address = String(href || '').replace(/[^\x21-\uffff]/g, '')
+  const [, scheme] = /^([a-z][a-z\d+.-]*):/i.exec(address) || []
+  return Boolean(address) && (!scheme || /^(?:https?|mailto|tel)$/i.test(scheme))
+}
+
 /** The columns a view's rows sit in, by the section's "Views grid". */
 export const VIEW_COLUMNS = {
   '2 columns': 'md:grid-cols-2',

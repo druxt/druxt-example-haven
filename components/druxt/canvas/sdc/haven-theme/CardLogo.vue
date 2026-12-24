@@ -10,7 +10,7 @@
 
 <script>
 import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
-import { RADIUS, SURFACE, internal } from '~/utils/haven'
+import { RADIUS, SURFACE, internal, linkable } from '~/utils/haven'
 
 export default {
   mixins: [DruxtCanvasComponentMixin],
@@ -24,7 +24,7 @@ export default {
     corners: ({ borderRadius }) => RADIUS[borderRadius],
     link: ({ tag, url }) => (tag === 'NuxtLink' ? { to: url } : tag === 'a' ? { href: url } : {}),
     surface: ({ backgroundColor }) => SURFACE[backgroundColor] || SURFACE.muted,
-    tag: ({ url }) => (!url ? 'div' : internal(url) ? 'NuxtLink' : 'a'),
+    tag: ({ url }) => (!linkable(url) ? 'div' : internal(url) ? 'NuxtLink' : 'a'),
   },
 }
 </script>

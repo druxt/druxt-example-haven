@@ -13,7 +13,7 @@
           </div>
         </HavenMedia>
         <span class="flex flex-col text-left">
-          <component :is="citeUrl ? 'a' : 'cite'" :href="citeUrl || undefined" class="font-semibold not-italic">{{
+          <component :is="cite ? 'a' : 'cite'" :href="cite" class="font-semibold not-italic">{{
             citeName
           }}</component>
           <span class="text-sm opacity-80">{{ citeText }}</span>
@@ -26,6 +26,8 @@
 <script>
 import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
 
+import { linkable } from '~/utils/haven'
+
 export default {
   mixins: [DruxtCanvasComponentMixin],
   props: {
@@ -36,6 +38,7 @@ export default {
     text: { type: String, default: '' },
   },
   computed: {
+    cite: ({ citeUrl }) => (linkable(citeUrl) ? citeUrl : undefined),
     initials: ({ citeName }) =>
       citeName
         .split(/\s+/)

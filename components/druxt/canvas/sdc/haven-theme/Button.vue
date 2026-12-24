@@ -11,7 +11,7 @@
 
 <script>
 import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
-import { internal } from '~/utils/haven'
+import { internal, linkable } from '~/utils/haven'
 
 const VARIANTS = {
   primary: 'btn-primary',
@@ -41,7 +41,7 @@ export default {
     scale: ({ size }) => SIZES[size],
     // A button with an address is a link. One with none is a button that does
     // nothing yet, as in Drupal.
-    tag: ({ disabled, href }) => (!href || disabled ? 'button' : internal(href) ? 'NuxtLink' : 'a'),
+    tag: ({ disabled, href }) => (!linkable(href) || disabled ? 'button' : internal(href) ? 'NuxtLink' : 'a'),
     link: ({ disabled, href, tag }) =>
       tag === 'NuxtLink' ? { to: href } : tag === 'a' ? { href } : { type: 'button', disabled },
   },
