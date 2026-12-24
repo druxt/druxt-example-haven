@@ -1,0 +1,26 @@
+{
+  "name": "haven",
+  "title": "Drupal CMS Haven",
+  "description": "Drupal CMS's Haven site on Nuxt 2: Canvas pages rendered through Druxt wrapper components, styled with Tailwind CSS and daisyUI.",
+  "poster": "docs/poster.webp",
+  "posterWide": "docs/poster-wide.webp",
+  "druxt": "1.0.x",
+  "renderer": "nuxt",
+  "rendererVersion": "2",
+  "ui": "daisyui",
+  "preset": "haven",
+  "drupal": false,
+  "features": ["canvas", "router", "menu", "metatags", "views", "entity"],
+  "drupalOnly": [],
+  "license": "MIT AND GPL-2.0-or-later",
+  "links": {
+    "repository": "https://github.com/druxt/druxt-example-haven",
+    "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-haven/tree/1.0.x"
+  },
+  "stackblitz": {
+    "repo": "druxt/druxt-example-haven",
+    "branch": "1.0.x",
+    "file": "components/druxt/canvas/sdc/haven-theme/Heading.vue",
+    "view": "both"
+  }
+}
