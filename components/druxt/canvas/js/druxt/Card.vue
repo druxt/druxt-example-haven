@@ -1,9 +1,5 @@
 <!-- A code component, "Druxt card". JSON:API sends a code component's
-     inputs and not its code, so the site draws it, as daisyUI's `card`.
-
-     The file is named in full because Nuxt drops a folder's name from a
-     component's when the file's name begins with it: druxt/canvas/js/DruxtCard.vue
-     would be DruxtCard. -->
+     inputs and not its code, so the site draws it, as daisyUI's `card`. -->
 <template>
   <article class="page-width my-8">
     <div class="card border border-base-300 bg-base-100 shadow-sm">

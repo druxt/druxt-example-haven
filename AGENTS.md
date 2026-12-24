@@ -35,9 +35,8 @@ browser.
   renders.
 - **The wrappers for Haven's components are GPL-2.0-or-later**, with the
   tables in `utils/haven.js`, because they follow the theme's definitions of
-  its options. So are the screenshots, `docs/poster.webp` and
-  `docs/poster-wide.webp`, which show the template's photos. Everything else is
-  MIT. Never copy a theme's template markup or CSS into this repository, and
+  its options. So are the screenshots in `docs/`, which show the
+  template's photos. Everything else is MIT. Never copy a theme's template markup or CSS into this repository, and
   keep what is not the theme's out of those files.
 - **The smoke spec finds things as a reader does**: by heading, link name,
   picture and visible text. No class selectors and no framework globals such as
@@ -118,9 +117,10 @@ underscore is a word break, as the folder's hyphen is.
 
 - Inputs arrive as props in camelCase. An input named `style` or `class`
   cannot be a prop in Vue 2: read it from `canvas.inputs`.
-- A wrapper for a code component, `js.*`, is named in full at the top of
-  `components/`. Nuxt 2 drops a folder's name from a component's name when the
-  file's name starts with a word of it.
+- A wrapper for a code component is in `components/druxt/canvas/js/druxt/`:
+  `js.druxt_card` is `Card.vue` there. Do not name a file `DruxtCard.vue`.
+  Nuxt 2 drops the folders' names from a component's name when the file's own
+  name begins with one of them.
 - Tailwind writes a class only when it reads the name in a file. Where a class
   name arrives from Drupal as a value, list the names the wrapper can be sent,
   as `Text.vue` does, or map each value to classes, as `Heading.vue` does.
