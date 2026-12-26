@@ -8,7 +8,7 @@ Changes to this example are recorded here. The format is
 ### Added
 
 - The example: Drupal CMS's Haven site template on Druxt 0.26.0 and Nuxt 2,
-  from decoupled-drupal-mock's Haven preset, 1.0.0-alpha.5, with no Drupal
+  from decoupled-drupal-mock's Haven preset, 1.0.0-alpha.6, with no Drupal
   site. Its scripts, guide, tools and pipeline are the ones the Druxt examples
   share.
 - A wrapper component for each of the 18 Canvas components the recorded pages
