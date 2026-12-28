@@ -8,7 +8,7 @@
     data-theme="haven"
     class="flex min-h-screen flex-col bg-base-100 font-sans text-base-content antialiased"
   >
-    <a href="#content" class="btn btn-accent sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-20"
+    <a href="#content" class="btn btn-accent sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-[calc(var(--druxt-example-bar-height,0px)_+_1rem)] focus:z-20"
       >Skip to content</a
     >
     <!-- What every Druxt example has over its site. `druxtExample` in

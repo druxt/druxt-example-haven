@@ -135,6 +135,15 @@ test.describe('smoke: the example tools', () => {
     await expect(panel(page, 'default.vue')).toContainText('data-theme="haven"')
   })
 
+  test('the bar does not cover the link to the content', async ({ page }) => {
+    await page.goto('/')
+    const skip = page.getByRole('link', { name: 'Skip to content' })
+    await skip.focus()
+    const { x, y, width, height } = await skip.boundingBox()
+    const top = ([left, down]) => document.elementFromPoint(left, down).textContent.trim()
+    expect(await page.evaluate(top, [x + width / 2, y + height / 2])).toBe('Skip to content')
+  })
+
   test('the name in the bar goes to the other examples', async ({ page }) => {
     await page.goto('/about')
     await bar(page).getByLabel('Haven: go to another example').click()
