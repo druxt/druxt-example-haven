@@ -17,7 +17,7 @@
     "change": "<h3 class=\"card-title italic underline decoration-accent\">{{ text }}</h3>",
     "to": "/",
     "go": "Go to the front page",
-    "spotlight": ".card .card-title"
+    "spotlight": ".card.relative .card-title"
   },
   {
     "title": "Switch the daisyUI theme",
