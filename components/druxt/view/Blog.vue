@@ -5,7 +5,7 @@
 <template>
   <div class="flex flex-col gap-8" :class="havenSection ? '' : 'page-width'">
     <DruxtExampleNote
-      match="/jsonapi/views/blog"
+      :match="`/jsonapi/views/blog/${display.id}`"
       file="components/druxt/view/Blog.vue"
       body="This list is a view in Drupal, which chooses the posts and their order. Druxt View asks for its results in one request, and Druxt Entity draws each post. This file only lays them out."
     />
@@ -23,6 +23,7 @@ export default {
   inheritAttrs: false,
   inject: { havenSection: { default: null } },
   props: {
+    display: { type: Object, default: () => ({}) },
     results: { type: Array, default: () => [] },
   },
   computed: {

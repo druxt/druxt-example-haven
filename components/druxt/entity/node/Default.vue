@@ -20,7 +20,7 @@
     </header>
     <div class="page-width flex flex-col gap-10 py-10">
       <DruxtExampleNote
-        :match="`/jsonapi/node/${entity.type.split('--')[1]}`"
+        :match="`/jsonapi/${entity.type.replace('--', '/')}/${entity.id}`"
         file="components/druxt/entity/node/Default.vue"
         body="Druxt Router asked Drupal what is at this address, and Drupal named this piece of content. Druxt Entity then asked for its fields, and drew them with this file, which it finds by the entity's type and view mode."
       />

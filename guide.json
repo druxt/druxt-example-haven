@@ -27,7 +27,7 @@
     "change": "data-theme=\"autumn\"",
     "to": "/about",
     "go": "Go to the About page",
-    "spotlight": ".btn"
+    "spotlight": "main .btn"
   },
   {
     "title": "Change the frame around every page",
