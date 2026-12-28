@@ -11,10 +11,15 @@
     <a href="#content" class="btn btn-accent sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-20"
       >Skip to content</a
     >
-    <header class="sticky top-0 z-10 border-b border-base-300 bg-base-100/95 backdrop-blur">
-      <div class="navbar page-width flex-wrap gap-y-2">
+    <!-- What every Druxt example has over its site. `druxtExample` in
+         nuxt.config.js has its settings. -->
+    <DruxtExampleBar />
+    <header
+      class="sticky top-[var(--druxt-example-bar-height,0px)] z-10 border-b border-base-300 bg-base-100/95 backdrop-blur"
+    >
+      <div class="navbar page-width min-h-0 flex-wrap py-1">
         <div class="flex-1">
-          <NuxtLink to="/" class="btn btn-ghost px-2 text-2xl font-bold text-primary">Haven</NuxtLink>
+          <NuxtLink to="/" class="btn btn-ghost btn-sm px-2 text-xl font-bold text-primary">Haven</NuxtLink>
         </div>
         <!-- DruxtMenu writes the links, and components/druxt/menu/Default.vue
              the list around them. -->

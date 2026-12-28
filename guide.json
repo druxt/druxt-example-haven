@@ -6,7 +6,8 @@
     "find": "{{ headingText }}",
     "change": "Druxt: {{ headingText }}",
     "to": "/",
-    "go": "Go to the front page"
+    "go": "Go to the front page",
+    "spotlight": "main h2"
   },
   {
     "title": "Restyle the cards with daisyUI",
@@ -15,7 +16,8 @@
     "find": "<h3 class=\"card-title\">{{ text }}</h3>",
     "change": "<h3 class=\"card-title italic underline decoration-accent\">{{ text }}</h3>",
     "to": "/",
-    "go": "Go to the front page"
+    "go": "Go to the front page",
+    "spotlight": ".card .card-title"
   },
   {
     "title": "Switch the daisyUI theme",
@@ -24,7 +26,8 @@
     "find": "data-theme=\"haven\"",
     "change": "data-theme=\"autumn\"",
     "to": "/about",
-    "go": "Go to the About page"
+    "go": "Go to the About page",
+    "spotlight": ".btn"
   },
   {
     "title": "Change the frame around every page",
@@ -33,6 +36,7 @@
     "find": "<p><strong>Haven</strong>, a Drupal CMS site rendered by Druxt.</p>",
     "change": "<p><strong>Haven</strong>, a Drupal CMS site I have changed.</p>",
     "to": "/projects",
-    "go": "Go to the projects"
+    "go": "Go to the projects",
+    "spotlight": "footer p"
   }
 ]

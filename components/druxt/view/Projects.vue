@@ -4,6 +4,11 @@
      to the page's width itself. -->
 <template>
   <div class="flex flex-col gap-8" :class="havenSection ? '' : 'page-width'">
+    <DruxtExampleNote
+      match="/jsonapi/views/projects"
+      file="components/druxt/view/Projects.vue"
+      body="This list is a view in Drupal, which chooses the projects and their order. Druxt View asks for its results in one request, and Druxt Entity draws each project. This file only lays them out."
+    />
     <div class="grid gap-6" :class="columns">
       <slot name="results" />
     </div>

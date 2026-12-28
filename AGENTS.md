@@ -20,8 +20,8 @@ browser.
   StackBlitz cannot be tested from the pipeline, so say when a change to
   `scripts/` has not been tried there.
 - **`DRUXT_BASE_URL` names a real Drupal, and then no mock starts.** Every
-  place that reads Drupal's address reads it from there: `scripts/start.mjs`
-  and `nuxt.config.js`.
+  place that reads Drupal's address reads it from there:
+  `@druxt/example-tools/start` and `nuxt.config.js`.
 - **`example.json` is a contract.** The list of Druxt examples reads it and
   checks this repository against it: the fields, a `dev` script, the smoke
   spec at `test/smoke.spec.mjs`, the StackBlitz link and `DRUXT_BASE_URL` in
@@ -70,9 +70,10 @@ browser.
 | `components/`        | A wrapper for each Canvas component, node and view, and shared parts   |
 | `layouts/`           | The header, the footer and the "Page not found" page                   |
 | `utils/`             | Class names for Haven's options, what node wrappers share, the icons   |
-| `DEMO.md`, `demo/`   | The first-visit guide, and demo mode: the card of steps in the site    |
-| `scripts/`           | What `npm run dev` runs: the mock, the loading page, then Nuxt         |
-| `test/`              | Jest tests for `scripts/`, `demo/` and `tools/`, and the smoke spec    |
+| `DEMO.md`            | The first-visit guide                                                  |
+| `guide.json`         | The same steps, for "Try it" in the site                               |
+| `scripts/`           | What `npm run dev` runs: `@druxt/example-tools` with this preset       |
+| `test/`              | Jest tests for `guide.json` and `tools/`, and the smoke spec           |
 | `tools/`             | The lint and test tools, their configuration and the repository checks |
 | `.githooks/`         | Committed hooks, enabled by `npm run tools:install`                    |
 | `.gitlab/scripts/`   | Content checks, copied from the standard                               |
@@ -98,8 +99,8 @@ npm run lint:audit     # advisories, against the accepted list
 
 Node 22 for the tools, pinned in `.mise.toml`. The site runs on Node 18 and
 later. Nuxt 2 builds with webpack 4, which needs Node's legacy OpenSSL
-provider on Node 17 and later; `scripts/start.mjs` sets it. npm is pinned in
-`packageManager`, and the pipeline takes it through corepack.
+provider on Node 17 and later; `@druxt/example-tools/start` sets it. npm is
+pinned in `packageManager`, and the pipeline takes it through corepack.
 
 Tailwind CSS stays on 3.4 and daisyUI on 4. Tailwind 3 is a PostCSS plugin
 that runs in the PostCSS 8 Nuxt 2.18 builds with, named in `nuxt.config.js`.
