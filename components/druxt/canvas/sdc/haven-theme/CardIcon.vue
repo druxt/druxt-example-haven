@@ -3,10 +3,8 @@
   icon, a title and some text, and a link when the card has an address.
 
   TRY IT
-  Swap the <h3> line below, the - line for the + line:
-    - <h3 class="card-title">{{ text }}</h3>
-    + <h3 class="card-title italic underline decoration-accent">{{ text }}</h3>
-  and save. The title of every card slants and takes a yellow underline.
+  Step 2 of "Try it", in the bar, has the line to change and what to change it
+  to. The title of every card slants and takes a yellow underline.
 
   HOW IT WORKS
   `card`, `card-body` and `card-title` are daisyUI's component classes. The

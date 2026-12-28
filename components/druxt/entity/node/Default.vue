@@ -19,6 +19,11 @@
       </div>
     </header>
     <div class="page-width flex flex-col gap-10 py-10">
+      <DruxtExampleNote
+        :match="`/jsonapi/${entity.type.replace('--', '/')}/${entity.id}`"
+        file="components/druxt/entity/node/Default.vue"
+        body="Druxt Router asked Drupal what is at this address, and Drupal named this piece of content. Druxt Entity then asked for its fields, and drew them with this file, which it finds by the entity's type and view mode."
+      />
       <HavenMedia v-if="image.src" :media="image" class="aspect-video w-full rounded-box object-cover shadow-xl" />
       <div class="grid gap-10" :class="aside ? 'lg:grid-cols-[2fr_1fr]' : ''">
         <!-- Each is the field's `processed` value: Drupal has passed it

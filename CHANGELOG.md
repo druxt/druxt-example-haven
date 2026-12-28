@@ -8,7 +8,7 @@ Changes to this example are recorded here. The format is
 ### Added
 
 - The example: Drupal CMS's Haven site template on Druxt 0.26.0 and Nuxt 2,
-  from decoupled-drupal-mock's Haven preset, 1.0.0-alpha.6, with no Drupal
+  from decoupled-drupal-mock's Haven preset, 1.0.0-alpha.7, with no Drupal
   site. Its scripts, guide, tools and pipeline are the ones the Druxt examples
   share.
 - A wrapper component for each of the 18 Canvas components the recorded pages
@@ -32,7 +32,12 @@ Changes to this example are recorded here. The format is
   own in `test/`: the front page, six more Canvas pages, a blog post and a
   project, the menus and the "Page not found" page, by headings, links,
   pictures and visible text.
-- A guide with four things to try, in `DEMO.md` and on the card in the site.
+- Four things to try, in `DEMO.md` and in the site.
+- The bar that the Druxt examples share, from `@druxt/example-tools`. "Try it"
+  has the four changes. "Components" names each part of a page, and shows the
+  code of the file that drew it. The notes explain a Canvas page, a view and a
+  node, and show what Drupal answered. The name in the bar goes to the other
+  Druxt examples. The package also has the scripts that start the site.
 - A licence for each part: the Canvas wrappers for Haven's components and
   `utils/haven.js` are GPL-2.0-or-later, as the theme they follow is. So are
   the screenshots, which show the template's photos. The rest is MIT.

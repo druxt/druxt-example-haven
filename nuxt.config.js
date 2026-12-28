@@ -48,10 +48,19 @@ export default {
   },
   // druxt-site brings Druxt's router, entities, menus, views and blocks.
   // @druxt-contrib/canvas renders a Canvas page's components.
-  modules: ['druxt-site', '@druxt-contrib/canvas', '~/demo/module', '~/scripts/badge'],
-  // Demo mode: the "Try this demo" card in the corner of the site, with things
-  // to change. Set it to false for the site alone. DEMO.md has the same steps.
-  demo: true,
+  modules: ['druxt-site', '@druxt-contrib/canvas', '@druxt/example-tools'],
+  // What every Druxt example has around it: the bar, the notes, the
+  // code of each part and "Try it". Set it to false for the site alone.
+  // guide.json has the steps to try, and DEMO.md has the same ones.
+  druxtExample: {
+    name: 'Haven',
+    source: 'https://github.com/druxt/druxt-example-haven',
+    branch: '1.0.x',
+    stackblitz: 'https://stackblitz.com/github/druxt/druxt-example-haven/tree/1.0.x',
+    steps: '~/guide.json',
+    // The colours of the theme in tailwind.config.js.
+    colors: { bar: '#1c2b24', button: '#ffe45c', buttonText: '#1c2a12', accent: '#14532d' },
+  },
   druxt: {
     baseUrl: backend,
     // JSON:API and the Decoupled Router through this site's own origin, so the
