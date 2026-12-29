@@ -8,7 +8,7 @@
     <div class="card-body lg:w-1/2 lg:p-12">
       <p class="flex-none"><span class="badge badge-accent">Featured project</span></p>
       <h2 class="card-title text-3xl">{{ entity.attributes.title }}</h2>
-      <div v-if="introduction" class="rich-text text-lg" v-html="introduction" />
+      <div v-if="fields.field_introduction" class="text-lg"><slot name="field_introduction" /></div>
       <div v-if="path" class="card-actions mt-4">
         <NuxtLink :to="path" class="btn btn-accent">Read about the project</NuxtLink>
       </div>
@@ -25,8 +25,6 @@ export default {
   inheritAttrs: false,
   computed: {
     image: ({ entity }) => picture(entity),
-    // Drupal has passed it through the field's text format.
-    introduction: ({ entity }) => ((entity.attributes || {}).field_introduction || {}).processed,
     path: ({ entity }) => ((entity.attributes || {}).path || {}).alias,
   },
   druxt: { query: NODE_QUERY },

@@ -41,3 +41,8 @@ Changes to this example are recorded here. The format is
 - A licence for each part: the Canvas wrappers for Haven's components and
   `utils/haven.js` are GPL-2.0-or-later, as the theme they follow is. So are
   the screenshots, which show the template's photos. The rest is MIT.
+
+### Fixed
+
+- A button, card or heading that links to a file in Drupal opens the file. It
+  went to "Page not found" before.

@@ -285,6 +285,24 @@ test.describe('smoke', () => {
     expect(learn.x - (donate.x + donate.width)).toBeGreaterThan(8)
   })
 
+  test('a button to a file in Drupal opens the file', async ({ page }) => {
+    const file = '/sites/default/files/report.txt'
+    await page.route(`**${file}`, (route) => route.fulfill({ body: 'The yearly report' }))
+    // No button on the recorded pages leads to a file, so this one is given one.
+    await page.route('**/jsonapi/canvas_page/canvas_page/*', async (route) => {
+      const response = await route.fetch()
+      const json = await response.json()
+      for (const { inputs_resolved: inputs } of json.data.attributes.components) {
+        if (inputs && inputs.label === 'Donate now') inputs.href = file
+      }
+      await route.fulfill({ response, json })
+    })
+    await page.goto('/')
+    await menu(page).getByRole('link', { name: 'About', exact: true }).click()
+    await content(page).getByRole('link', { name: 'Donate now' }).click()
+    await expect(page.getByText('The yearly report')).toBeVisible()
+  })
+
   test('the Blog page lists every post, beside a call to give', async ({ page }) => {
     await page.goto('/')
     await menu(page).getByRole('link', { name: 'Blog', exact: true }).click()

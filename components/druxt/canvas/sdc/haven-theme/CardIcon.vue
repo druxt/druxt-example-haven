@@ -21,9 +21,9 @@
       <span class="inline-flex" :class="[side, mark]">
         <HavenIcon :name="icon" :class="size" />
       </span>
-      <component :is="tag" v-bind="link" :class="url ? COVER : ''">
+      <HavenLink :url="url" tag="div" :class="url ? COVER : ''">
         <h3 class="card-title">{{ text }}</h3>
-      </component>
+      </HavenLink>
       <div v-if="description" class="rich-text [&_a]:relative [&_a]:z-10" v-html="description" />
     </div>
   </article>
@@ -31,7 +31,7 @@
 
 <script>
 import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
-import { ICON_SIZE, RADIUS, SURFACE, internal, linkable } from '~/utils/haven'
+import { ICON_SIZE, RADIUS, SURFACE } from '~/utils/haven'
 
 const SIDE = { left: 'self-start', center: 'self-center', right: 'self-end' }
 const COLORS = {
@@ -73,7 +73,6 @@ export default {
       }[textAlign] || ''),
     color: ({ textColor }) => COLORS[textColor],
     corners: ({ borderRadius }) => RADIUS[borderRadius],
-    link: ({ tag, url }) => (tag === 'NuxtLink' ? { to: url } : tag === 'a' ? { href: url } : {}),
     // Under light text the icon takes the theme's accent, to stand out.
     mark: ({ textColor }) => (textColor === 'inverted' ? 'text-accent' : ''),
     shape: ({ tileSize }) => SHAPE[tileSize],
@@ -85,8 +84,6 @@ export default {
       backgroundColor === 'muted' && textColor === 'inverted'
         ? 'glass'
         : SURFACE[backgroundColor] || 'border border-base-300 bg-base-100',
-    // The title's link, to a page of this site or elsewhere.
-    tag: ({ url }) => (!linkable(url) ? 'div' : internal(url) ? 'NuxtLink' : 'a'),
   },
 }
 </script>

@@ -1,19 +1,34 @@
-<!-- What is inside it, as a link when there is an address, and with nothing
-     around it when there is none. -->
+<!-- What is inside it, as a link when there is an address. With none, it is
+     in the element `tag` names, or has nothing around it.
+
+     Druxt's resolveLink() says how an address is reached: by the router for a
+     page of this site, and as a plain link for a file or another site. Druxt
+     Menu's links follow the same rules. -->
 <script>
-import { internal, linkable } from '~/utils/haven'
+import { getFrontendUrl, resolveLink } from 'druxt'
+import { linkable } from '~/utils/haven'
 
 export default {
   functional: true,
   props: {
+    tag: { type: String, default: '' },
     url: { type: String, default: '' },
   },
-  render(h, { children, data, props: { url } }) {
+  render(h, { children, data, parent, props: { tag, url } }) {
     // Haven also has words for no address.
-    if (!linkable(url) || url === 'No URL') return children
-    return internal(url)
-      ? h('NuxtLink', { ...data, props: { to: url } }, children)
-      : h('a', { ...data, attrs: { ...data.attrs, href: url } }, children)
+    if (!linkable(url) || url === 'No URL') {
+      const type = tag === 'button' ? 'button' : undefined
+      return tag ? h(tag, { ...data, attrs: { type, ...data.attrs } }, children) : children
+    }
+    const { baseUrl, proxy } = parent.$druxt.settings
+    const { href, to } = resolveLink(url, {
+      baseUrl,
+      filesProxy: (proxy || {}).files,
+      frontendUrl: getFrontendUrl(parent.$ssrContext),
+    })
+    return to
+      ? h('NuxtLink', { ...data, props: { to } }, children)
+      : h('a', { ...data, attrs: { ...data.attrs, href } }, children)
   },
 }
 </script>

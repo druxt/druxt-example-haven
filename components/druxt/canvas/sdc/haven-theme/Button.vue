@@ -2,16 +2,23 @@
      an editor picked is one of daisyUI's colours, and "Outline only" is
      `btn-outline`. -->
 <template>
-  <component :is="tag" v-bind="link" class="btn" :class="[look, scale, mobileWidth ? 'max-sm:btn-block' : '']">
+  <!-- A button with an address is a link. One with none is a button that does
+       nothing yet, as in Drupal. -->
+  <HavenLink
+    :url="disabled ? '' : href"
+    tag="button"
+    :disabled="disabled"
+    class="btn"
+    :class="[look, scale, mobileWidth ? 'max-sm:btn-block' : '']"
+  >
     <HavenIcon v-if="icon && iconFirst" :name="icon" class="h-5 w-5" />
     {{ label }}
     <HavenIcon v-if="icon && !iconFirst" :name="icon" class="h-5 w-5" />
-  </component>
+  </HavenLink>
 </template>
 
 <script>
 import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
-import { internal, linkable } from '~/utils/haven'
 
 const VARIANTS = {
   primary: 'btn-primary',
@@ -39,11 +46,6 @@ export default {
   computed: {
     look: ({ outlined, variant }) => [VARIANTS[variant] || VARIANTS.primary, outlined ? 'btn-outline' : ''],
     scale: ({ size }) => SIZES[size],
-    // A button with an address is a link. One with none is a button that does
-    // nothing yet, as in Drupal.
-    tag: ({ disabled, href }) => (!linkable(href) || disabled ? 'button' : internal(href) ? 'NuxtLink' : 'a'),
-    link: ({ disabled, href, tag }) =>
-      tag === 'NuxtLink' ? { to: href } : tag === 'a' ? { href } : { type: 'button', disabled },
   },
 }
 </script>

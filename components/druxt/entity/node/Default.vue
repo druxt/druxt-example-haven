@@ -26,21 +26,27 @@
       />
       <HavenMedia v-if="image.src" :media="image" class="aspect-video w-full rounded-box object-cover shadow-xl" />
       <div class="grid gap-10" :class="aside ? 'lg:grid-cols-[2fr_1fr]' : ''">
-        <!-- Each is the field's `processed` value: Drupal has passed it
-             through the field's text format. -->
+        <!-- Druxt Entity gives a slot for each field that Drupal's display
+             shows, and components/druxt/field/TextDefault.vue draws these. -->
         <div class="flex max-w-3xl flex-col gap-6">
-          <div v-if="introduction" class="rich-text text-xl font-medium text-secondary" v-html="introduction" />
-          <HavenRichText v-if="body" :html="body" class="text-lg" />
+          <div v-if="fields.field_introduction" class="text-xl font-medium text-secondary">
+            <slot name="field_introduction" />
+          </div>
+          <div v-if="fields.field_content" class="text-lg">
+            <slot name="field_content" />
+          </div>
         </div>
         <aside v-if="aside" class="flex flex-col gap-6">
-          <div v-if="callout" class="card bg-accent text-accent-content">
+          <div v-if="fields.field_callout_content" class="card bg-accent text-accent-content">
             <div class="card-body">
               <h2 class="card-title">{{ attributes.field_callout_heading }}</h2>
-              <div class="rich-text" v-html="callout" />
+              <slot name="field_callout_content" />
             </div>
           </div>
-          <div v-if="sidebar" class="card bg-base-200">
-            <div class="card-body rich-text" v-html="sidebar" />
+          <div v-if="fields.field_sidebar" class="card bg-base-200">
+            <div class="card-body">
+              <slot name="field_sidebar" />
+            </div>
           </div>
         </aside>
       </div>
@@ -49,27 +55,27 @@
 </template>
 
 <script>
+import { getHead } from '@druxt-contrib/canvas'
 import { DruxtEntityMixin } from 'druxt-entity'
-import { NODE_QUERY, day, head, picture } from '~/utils/content'
+import { NODE_QUERY, day, picture } from '~/utils/content'
 
 const LABELS = { 'node--blog': 'Blog', 'node--project': 'Project' }
-const processed = (field) => (field || {}).processed
 
 export default {
   mixins: [DruxtEntityMixin],
   inheritAttrs: false,
-  // On its own page, the content names the page.
+  // On its own page, the content names the page, from the `metatag` field that
+  // Drupal's Metatag module adds. Druxt Router sets the canonical link.
   head() {
-    return this.page ? head(this.attributes.metatag) : {}
+    if (!this.page) return {}
+    const { meta, title } = getHead(this.attributes.metatag)
+    return { meta, title }
   },
   computed: {
-    aside: ({ callout, sidebar }) => !!(callout || sidebar),
+    aside: ({ fields }) => !!(fields.field_callout_content || fields.field_sidebar),
     attributes: ({ entity }) => entity.attributes || {},
-    body: ({ attributes }) => processed(attributes.field_content),
-    callout: ({ attributes }) => processed(attributes.field_callout_content),
     date: ({ attributes }) => day(attributes.created),
     image: ({ entity }) => picture(entity),
-    introduction: ({ attributes }) => processed(attributes.field_introduction),
     // A profile carries its own badge. A post or a project is named by type.
     label: ({ attributes, entity }) => attributes.field_badge || LABELS[entity.type],
     lead: ({ attributes }) => attributes.field_role || attributes.field_description,
@@ -77,7 +83,6 @@ export default {
     // names it.
     page: ({ $store, entity }) =>
       !!entity.id && ((($store.state.druxtRouter || {}).route || {}).props || {}).uuid === entity.id,
-    sidebar: ({ attributes }) => processed(attributes.field_sidebar),
   },
   druxt: { query: NODE_QUERY },
 }

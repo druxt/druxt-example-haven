@@ -17,19 +17,9 @@
 </template>
 
 <script>
-import { DruxtViewsViewMixin } from 'druxt-views'
-import { VIEW_COLUMNS } from '~/utils/haven'
+import view from '~/mixins/view'
 
 export default {
-  mixins: [DruxtViewsViewMixin],
-  inheritAttrs: false,
-  inject: { havenSection: { default: null } },
-  computed: {
-    // One row is as wide as the view.
-    columns: ({ havenSection, results }) =>
-      results.length < 2
-        ? ''
-        : VIEW_COLUMNS[(havenSection || {}).viewsColumns] || VIEW_COLUMNS['3 columns'],
-  },
+  mixins: [view],
 }
 </script>
