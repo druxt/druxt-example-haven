@@ -22,7 +22,6 @@ import { NODE_QUERY, picture } from '~/utils/content'
 
 export default {
   mixins: [DruxtEntityMixin],
-  inheritAttrs: false,
   computed: {
     image: ({ entity }) => picture(entity),
     path: ({ entity }) => ((entity.attributes || {}).path || {}).alias,

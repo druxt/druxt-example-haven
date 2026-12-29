@@ -63,7 +63,6 @@ const LABELS = { 'node--blog': 'Blog', 'node--project': 'Project' }
 
 export default {
   mixins: [DruxtEntityMixin],
-  inheritAttrs: false,
   // On its own page, the content names the page, from the `metatag` field that
   // Drupal's Metatag module adds. Druxt Router sets the canonical link.
   head() {

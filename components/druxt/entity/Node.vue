@@ -27,7 +27,6 @@ const KINDS = { 'node--blog': 'Blog', 'node--project': 'Project', 'node--person_
 
 export default {
   mixins: [DruxtEntityMixin],
-  inheritAttrs: false,
   computed: {
     image: ({ entity }) => picture(entity),
     kind: ({ entity }) => KINDS[entity.type],

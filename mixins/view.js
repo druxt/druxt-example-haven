@@ -6,7 +6,6 @@ import { VIEW_COLUMNS } from '~/utils/haven'
 // the section's wrapper provides. Anywhere else it has three.
 export default {
   mixins: [DruxtViewsViewMixin],
-  inheritAttrs: false,
   inject: { havenSection: { default: null } },
   computed: {
     // One row is as wide as the view.

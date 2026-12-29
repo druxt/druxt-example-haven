@@ -18,7 +18,6 @@ import { original } from '~/utils/content'
 
 export default {
   mixins: [DruxtFieldMixin],
-  inheritAttrs: false,
   // A picture that failed before Vue took the page over sent its error to
   // nobody.
   mounted() {
