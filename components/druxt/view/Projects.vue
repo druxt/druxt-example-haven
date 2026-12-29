@@ -17,15 +17,13 @@
 </template>
 
 <script>
+import { DruxtViewsViewMixin } from 'druxt-views'
 import { VIEW_COLUMNS } from '~/utils/haven'
 
 export default {
+  mixins: [DruxtViewsViewMixin],
   inheritAttrs: false,
   inject: { havenSection: { default: null } },
-  props: {
-    display: { type: Object, default: () => ({}) },
-    results: { type: Array, default: () => [] },
-  },
   computed: {
     // One row is as wide as the view.
     columns: ({ havenSection, results }) =>

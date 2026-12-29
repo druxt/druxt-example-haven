@@ -20,15 +20,14 @@
 </template>
 
 <script>
+import { DruxtEntityMixin } from 'druxt-entity'
 import { NODE_QUERY, picture } from '~/utils/content'
 
 const KINDS = { 'node--blog': 'Blog', 'node--project': 'Project', 'node--person_profile': 'Profile' }
 
 export default {
+  mixins: [DruxtEntityMixin],
   inheritAttrs: false,
-  props: {
-    entity: { type: Object, default: () => ({ attributes: {} }) },
-  },
   computed: {
     image: ({ entity }) => picture(entity),
     kind: ({ entity }) => KINDS[entity.type],

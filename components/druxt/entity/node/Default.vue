@@ -10,11 +10,11 @@
       <div class="page-width flex flex-col items-start gap-4 py-12 lg:py-16">
         <span v-if="label" class="badge badge-secondary badge-lg">{{ label }}</span>
         <h1 class="text-balance text-4xl font-bold tracking-tight text-primary lg:text-5xl">
-          {{ fields.title }}
+          {{ attributes.title }}
         </h1>
         <p v-if="lead" class="max-w-3xl text-lg text-base-content/80">{{ lead }}</p>
-        <p v-if="fields.field_blog__byline" class="text-sm text-base-content/70">
-          By {{ fields.field_blog__byline }}, {{ date }}
+        <p v-if="attributes.field_blog__byline" class="text-sm text-base-content/70">
+          By {{ attributes.field_blog__byline }}, {{ date }}
         </p>
       </div>
     </header>
@@ -35,7 +35,7 @@
         <aside v-if="aside" class="flex flex-col gap-6">
           <div v-if="callout" class="card bg-accent text-accent-content">
             <div class="card-body">
-              <h2 class="card-title">{{ fields.field_callout_heading }}</h2>
+              <h2 class="card-title">{{ attributes.field_callout_heading }}</h2>
               <div class="rich-text" v-html="callout" />
             </div>
           </div>
@@ -49,36 +49,35 @@
 </template>
 
 <script>
+import { DruxtEntityMixin } from 'druxt-entity'
 import { NODE_QUERY, day, head, picture } from '~/utils/content'
 
 const LABELS = { 'node--blog': 'Blog', 'node--project': 'Project' }
 const processed = (field) => (field || {}).processed
 
 export default {
+  mixins: [DruxtEntityMixin],
   inheritAttrs: false,
-  props: {
-    entity: { type: Object, default: () => ({ attributes: {} }) },
-  },
   // On its own page, the content names the page.
   head() {
-    return this.page ? head(this.fields.metatag) : {}
+    return this.page ? head(this.attributes.metatag) : {}
   },
   computed: {
     aside: ({ callout, sidebar }) => !!(callout || sidebar),
-    body: ({ fields }) => processed(fields.field_content),
-    callout: ({ fields }) => processed(fields.field_callout_content),
-    date: ({ fields }) => day(fields.created),
-    fields: ({ entity }) => entity.attributes || {},
+    attributes: ({ entity }) => entity.attributes || {},
+    body: ({ attributes }) => processed(attributes.field_content),
+    callout: ({ attributes }) => processed(attributes.field_callout_content),
+    date: ({ attributes }) => day(attributes.created),
     image: ({ entity }) => picture(entity),
-    introduction: ({ fields }) => processed(fields.field_introduction),
+    introduction: ({ attributes }) => processed(attributes.field_introduction),
     // A profile carries its own badge. A post or a project is named by type.
-    label: ({ entity, fields }) => fields.field_badge || LABELS[entity.type],
-    lead: ({ fields }) => fields.field_role || fields.field_description,
+    label: ({ attributes, entity }) => attributes.field_badge || LABELS[entity.type],
+    lead: ({ attributes }) => attributes.field_role || attributes.field_description,
     // Whether the page is this content's own: the route Druxt Router resolved
     // names it.
     page: ({ $store, entity }) =>
       !!entity.id && ((($store.state.druxtRouter || {}).route || {}).props || {}).uuid === entity.id,
-    sidebar: ({ fields }) => processed(fields.field_sidebar),
+    sidebar: ({ attributes }) => processed(attributes.field_sidebar),
   },
   druxt: { query: NODE_QUERY },
 }
