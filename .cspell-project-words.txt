@@ -4,6 +4,7 @@ daisyui
 druxt
 druxtjs
 enolock
+fulfill
 gpgsign
 Greenway
 Grossmann

@@ -39,27 +39,6 @@ export const day = (iso) => {
       })
 }
 
-/**
- * The page's title and meta tags, from the `metatag` field Drupal's Metatag
- * module adds to a piece of content. Druxt Router titles a page by its label
- * alone. A Canvas page gets the same from @druxt-contrib/canvas.
- *
- * @param {Array<{ tag: string, attributes: object }>} metatag - The field.
- * @returns {{ title?: string, meta: object[] }} What Nuxt's `head` takes.
- */
-export const head = (metatag) => {
-  const tags = (Array.isArray(metatag) ? metatag : []).filter(
-    (item) => item && item.tag === 'meta' && item.attributes
-  )
-  const title = tags.find(({ attributes }) => attributes.name === 'title')
-  return {
-    ...(title ? { title: title.attributes.content } : {}),
-    meta: tags
-      .filter((item) => item !== title)
-      .map(({ attributes }) => ({ hid: attributes.name || attributes.property, ...attributes })),
-  }
-}
-
 /** The pictures every wrapper for a node asks JSON:API to include. */
 export const NODE_QUERY = {
   include: ['field_featured_image', 'field_featured_image.field_media_image'],

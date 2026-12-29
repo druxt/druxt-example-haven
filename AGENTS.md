@@ -68,6 +68,7 @@ browser.
 | `tailwind.config.js` | Tailwind CSS: where it reads class names, daisyUI and the themes       |
 | `assets/css/`        | Tailwind's layers, and the looks of the HTML Drupal sends              |
 | `components/`        | A wrapper for each Canvas component, node and view, and shared parts   |
+| `mixins/`            | What the view wrappers share                                           |
 | `layouts/`           | The header, the footer and the "Page not found" page                   |
 | `utils/`             | Class names for Haven's options, what node wrappers share, the icons   |
 | `DEMO.md`            | The first-visit guide                                                  |
@@ -132,6 +133,10 @@ underscore is a word break, as the folder's hyphen is.
 - A wrapper with slots also renders outside a section. `Section.vue` provides
   itself as `havenSection`, and a wrapper that needs the page's width when it
   is placed straight on the page injects it, as `HeroSideBySide.vue` does.
+- A link goes through `components/haven/Link.vue`, which asks Druxt's
+  `resolveLink` how an address is reached. Never test an address by hand.
+- A node's formatted text is a slot named after its field, and
+  `components/druxt/field/TextDefault.vue` draws each one.
 - A node is drawn by Druxt Entity, not Canvas: `components/druxt/entity/`.
   A view mode Drupal does not have falls back to `default`, so
   `node/Default.vue` draws a card when the page is not the node's own.

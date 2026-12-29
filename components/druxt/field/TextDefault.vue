@@ -1,18 +1,23 @@
-<!-- A body an editor wrote in Drupal, which arrives as HTML that Drupal has
-     passed through the field's text format. A picture in it is one of
-     Drupal's image styles. When that cannot be loaded, as on the mock, which
-     serves originals only, the picture falls back to its original file. -->
+<!-- Every formatted text field that Druxt Entity draws, wherever a wrapper
+     places its slot. Its name is the field formatter's in Drupal,
+     `text_default`. `field-0` is the text, as HTML that Drupal has passed
+     through the field's text format, and leaves out the field's label.
+
+     A picture in the text is one of Drupal's image styles. When that cannot
+     be loaded, as on the mock, which serves originals only, the picture falls
+     back to its original file. -->
 <template>
-  <div class="rich-text" @error.capture="failed" v-html="html" />
+  <div class="rich-text" @error.capture="failed">
+    <slot name="field-0" />
+  </div>
 </template>
 
 <script>
+import { DruxtFieldMixin } from 'druxt-entity'
 import { original } from '~/utils/content'
 
 export default {
-  props: {
-    html: { type: String, default: '' },
-  },
+  mixins: [DruxtFieldMixin],
   // A picture that failed before Vue took the page over sent its error to
   // nobody.
   mounted() {

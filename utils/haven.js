@@ -104,15 +104,6 @@ export const length = (pixels) => {
 export const source = (media) => String((media || {}).src || '').split('?')[0]
 
 /**
- * Whether an address is a page of this site, for a link that changes the page
- * without a reload.
- *
- * @param {string} href - The address.
- * @returns {boolean} True for a path, false for a fragment or another site.
- */
-export const internal = (href) => /^\/(?!\/)/.test(String(href || ''))
-
-/**
  * Whether an address can be a link: a path, a fragment, or a web, mail or
  * phone address. A browser runs a `javascript:` address, and skips the spaces
  * and control characters in one.
